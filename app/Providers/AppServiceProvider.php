@@ -11,7 +11,15 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        $this->app->bind(
+            \App\Repositories\Interfaces\CustomerRepositoryInterface::class,
+            \App\Repositories\Implementations\CustomerRepository::class
+        );
+
+        $this->app->bind(
+            \App\Repositories\Interfaces\TicketRepositoryInterface::class,
+            \App\Repositories\Implementations\TicketRepository::class
+        );
     }
 
     /**

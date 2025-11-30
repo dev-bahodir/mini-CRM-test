@@ -37,4 +37,19 @@ class RouteServiceProvider extends ServiceProvider
                 ->group(base_path('routes/web.php'));
         });
     }
+
+    public function map()
+    {
+        $this->mapApiRoutes();
+    }
+
+    protected function mapApiRoutes()
+    {
+        foreach (glob(base_path('routes/api/*.php')) as $file) {
+            Route::prefix('api')
+                ->middleware('api')
+                ->group($file);
+        }
+    }
+
 }

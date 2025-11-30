@@ -24,11 +24,11 @@ class DatabaseSeeder extends Seeder
         ]);
 
         // Managers
-        User::factory(3)->create();
+        User::factory(2)->create();
 
         // Customers and Tickets
-        Customer::factory(10)
-            ->has(Ticket::factory()->count(3))
+        Customer::factory(5)
+            ->has(Ticket::factory()->count(2))
             ->create();
     }
 }
