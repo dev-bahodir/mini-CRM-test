@@ -38,4 +38,9 @@ class TicketService
 
         return $ticket;
     }
+
+    public function find(int $id)
+    {
+        return $this->tickets->find($id);
+    }
 }
