@@ -68,6 +68,7 @@ class Kernel extends HttpKernel
 
     protected $routeMiddleware = [
         'custom.auth' => \App\Http\Middleware\CustomAuthMiddleware::class,
+        'web.auth' => \App\Http\Middleware\WebAuth::class,
         'role' => \App\Http\Middleware\RoleMiddleware::class,
     ];
 }
